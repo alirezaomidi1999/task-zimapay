@@ -1,16 +1,12 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import { iranSans, iranyekanRegular } from "./fonts";
+import { iranyekanBold } from "./fonts";
+import Header from "./shared/components/header/Header";
+import { Suspense } from "react";
+import Sidebar from "./shared/components/sidebar/Sidebar";
+import HeaderSkeleton from "./shared/components/header/HeaderSkeleton";
+import SidebarSkeleton from "./shared/components/sidebar/SidebarSkeleton";
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -23,11 +19,23 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+    <html
+      lang="fa"
+      dir="rtl"
+      className={`${iranyekanRegular.variable} ${iranyekanBold.variable} ${iranSans.variable}`}
+    >
+      <body>
+        <div className="flex">
+          <Suspense fallback={<SidebarSkeleton />}>
+            <Sidebar />
+          </Suspense>
+          <div className="flex flex-col bg-surface w-full min-h-screen px-8">
+            <Suspense fallback={<HeaderSkeleton />}>
+              <Header />
+            </Suspense>
+            {children}
+          </div>
+        </div>
       </body>
     </html>
   );
